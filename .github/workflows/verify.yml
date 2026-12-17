@@ -1,0 +1,27 @@
+name: verify
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python -m pytest -q
+      - name: Run entry and assert gate
+        run: |
+          python main.py
+          python - <<'PY'
+          import pathlib
+          p = pathlib.Path("/output/entry.txt")
+          if not p.exists():
+              p = pathlib.Path("output/entry.txt")
+          text = p.read_text(encoding="utf-8")
+          line = text.rstrip("\n")
+          assert text.endswith("\n"), "must end with newline"
+          assert "\n" not in line, "must be one line"
+          assert 1 <= len(line) <= 180, len(line)
+          print(len(line), line)
+          PY
