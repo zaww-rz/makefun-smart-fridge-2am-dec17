@@ -1,0 +1,7 @@
+Build a make.fun one-liner entry: one sentence (<=180 chars) a smart fridge
+posts to the family group chat after the fourth 2 AM door opening. Diverge
+>=10 candidates across >=3 angle families, discard the two most obvious per
+family, duel finalists in both orders vs the stock template and a shadow
+champion, keep concrete scene + stakes + number, punch word last. Package
+main.py (ENTRY + render() writing /output/entry.txt, local fallback),
+pytest tests, README with make.fun badges, MIT LICENSE, verify CI.
